@@ -201,25 +201,6 @@ GitHub Copilot
 
 ---
 
-# 📈 Learning Progress
-
-* [ ] React Fundamentals
-* [ ] Components & Props
-* [ ] State & Events
-* [ ] Hooks
-* [ ] Styling
-* [ ] Vite & Project Setup
-* [ ] React Router
-* [ ] APIs & Backend
-* [ ] Testing
-* [ ] AWS Deployment
-* [ ] React 19
-* [ ] TypeScript
-* [ ] Chatbot Project
-* [ ] E-commerce Project
-
----
-
 ## 🎯 Goal
 
 Build a strong understanding of **modern React development** and learn how to create, test, connect, and deploy real-world React applications.

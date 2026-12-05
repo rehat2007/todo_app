@@ -1,7 +1,7 @@
 import TodoItem from "./TodoItem";
 
 // TodoList receives the todos and the action functions through props.
-function TodoList({ todos, onToggle, onDelete }) {
+function TodoList({ todos, onToggle, onDelete, onEdit }) {
   if (todos.length === 0) {
     return <p className="empty">No tasks yet. Add one above!</p>;
   }
@@ -12,9 +12,9 @@ function TodoList({ todos, onToggle, onDelete }) {
         <TodoItem
           key={todo.id}
           todo={todo}
-          // Just pass the functions through. TodoItem will call them later.
           onToggle={onToggle}
           onDelete={onDelete}
+          onEdit={onEdit}
         />
       ))}
     </ul>

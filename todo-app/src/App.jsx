@@ -33,17 +33,26 @@ function App() {
     setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
   }
 
+  function editTodo(id, newText) {
+    // Copy only the matching task and replace its text.
+    setTodos((prevTodos) =>
+      prevTodos.map((todo) =>
+        todo.id === id ? { ...todo, text: newText } : todo,
+      ),
+    );
+  }
+
   return (
     <main className="app">
       <h1>My To-Do List</h1>
 
       <TodoForm onAdd={addTodo} />
 
-      {/* Pass the action functions down through props. */}
       <TodoList
         todos={todos}
         onToggle={toggleTodo}
         onDelete={deleteTodo}
+        onEdit={editTodo}
       />
     </main>
   );

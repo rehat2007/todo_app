@@ -1,11 +1,31 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TodoForm from "./components/TodoForm";
 import TodoList from "./components/TodoList";
 import "./App.css";
 
+// This is the name of the key we use in localStorage.
+const STORAGE_KEY = "my-todos";
+
 function App() {
-  // App is the "brain": it owns the full list of tasks.
-  const [todos, setTodos] = useState([]);
+  // We pass a FUNCTION to useState (a "lazy initializer").
+  // It runs only once, when the app first starts.
+  const [todos, setTodos] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+
+      // localStorage stores strings, so we turn the string back into an array.
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      // If the saved data is broken, start with an empty list.
+      return [];
+    }
+  });
+
+  // useEffect runs after the first render and again whenever todos changes.
+  // That means every change is saved automatically.
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+  }, [todos]);
 
   function addTodo(text) {
     const newTodo = {
@@ -42,6 +62,10 @@ function App() {
     );
   }
 
+  // This is a value we calculate from the todos array.
+  // It updates automatically whenever todos changes.
+  const tasksLeft = todos.filter((todo) => !todo.done).length;
+
   return (
     <main className="app">
       <h1>My To-Do List</h1>
@@ -54,6 +78,10 @@ function App() {
         onDelete={deleteTodo}
         onEdit={editTodo}
       />
+
+      <footer>
+        {tasksLeft} of {todos.length} task(s) left
+      </footer>
     </main>
   );
 }

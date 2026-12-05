@@ -18,14 +18,33 @@ function App() {
     setTodos((prevTodos) => [newTodo, ...prevTodos]);
   }
 
+  function toggleTodo(id) {
+    // map() creates a NEW array.
+    // Only the matching task is copied with done flipped.
+    setTodos((prevTodos) =>
+      prevTodos.map((todo) =>
+        todo.id === id ? { ...todo, done: !todo.done } : todo,
+      ),
+    );
+  }
+
+  function deleteTodo(id) {
+    // filter() creates a NEW array without the matching task.
+    setTodos((prevTodos) => prevTodos.filter((todo) => todo.id !== id));
+  }
+
   return (
     <main className="app">
       <h1>My To-Do List</h1>
 
       <TodoForm onAdd={addTodo} />
 
-      {/* App passes the data down. TodoList does the looping. */}
-      <TodoList todos={todos} />
+      {/* Pass the action functions down through props. */}
+      <TodoList
+        todos={todos}
+        onToggle={toggleTodo}
+        onDelete={deleteTodo}
+      />
     </main>
   );
 }

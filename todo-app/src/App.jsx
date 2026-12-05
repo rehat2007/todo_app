@@ -1,21 +1,20 @@
 import { useState } from "react";
 import TodoForm from "./components/TodoForm";
+import TodoList from "./components/TodoList";
 import "./App.css";
 
 function App() {
-  // The full list of tasks lives here in App.
+  // App is the "brain": it owns the full list of tasks.
   const [todos, setTodos] = useState([]);
 
   function addTodo(text) {
-    // Every task needs a unique id. React uses it as the list key.
     const newTodo = {
       id: crypto.randomUUID(),
       text: text,
       done: false,
     };
 
-    // Create a NEW array with the new task first.
-    // We use the updater function (prevTodos) so no update is lost.
+    // Add the new task at the top by creating a new array.
     setTodos((prevTodos) => [newTodo, ...prevTodos]);
   }
 
@@ -23,15 +22,10 @@ function App() {
     <main className="app">
       <h1>My To-Do List</h1>
 
-      {/* Pass addTodo down to the form as the onAdd prop. */}
       <TodoForm onAdd={addTodo} />
 
-      {/* Temporary plain list, so we can see the data. Step 5 improves it. */}
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>{todo.text}</li>
-        ))}
-      </ul>
+      {/* App passes the data down. TodoList does the looping. */}
+      <TodoList todos={todos} />
     </main>
   );
 }
